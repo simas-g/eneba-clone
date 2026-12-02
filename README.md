@@ -1,131 +1,61 @@
-# Eneba
+# Game Search App (Eneba-style)
 
-A game search application built with React, TypeScript, Express, and SQLite.
+A game search app styled after the Eneba storefront. A React and TypeScript client searches a small game catalogue served by an Express API with SQLite. This is a practice project and is not affiliated with Eneba.
 
-## Project Structure
+![Search page with four game cards](docs/screenshot.png)
 
-```
-eneba/
-├── client/          # React + TypeScript frontend
-└── server/          # Express backend with SQLite database
-```
+## Features
 
-## Prerequisites
+- Search games by title or description.
+- Game cards with platform, region, price and discount.
+- Loading state, result count and a responsive layout.
+- The database creates and fills itself with sample games on first start.
 
-- Node.js (v18 or higher)
-- npm
+## Tech stack
 
-## Setup
+| Part | Tools |
+|---|---|
+| Client | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query |
+| Server | Node.js, Express 4, SQLite (better-sqlite3) |
 
-### 1. Install Server Dependencies
+## Running locally
+
+Use Node.js 20 or 22. The pinned `better-sqlite3` version failed to install on Node 24.
+
+**Server:**
 
 ```bash
 cd server
 npm install
+npm run dev
 ```
 
-### 2. Install Client Dependencies
+with a `server/.env` file:
 
-```bash
-cd ../client
-npm install
 ```
-
-### 3. Environment Variables
-
-#### Server
-
-Create a `.env` file in the `server/` directory:
-
-```env
 PORT=3000
 ```
 
-#### Client
+**Client:**
 
-Create a `.env` file in the `client/` directory:
+```bash
+cd client
+npm install
+npm run dev
+```
 
-```env
+with a `client/.env` file:
+
+```
 VITE_BACKEND_URL=http://localhost:3000
 ```
 
-## Running the Project
+Then open http://localhost:5173.
 
-### Development Mode
+## API
 
-You need to run both the server and client in separate terminals.
-
-#### Terminal 1 - Start the Server
-
-```bash
-cd server
-npm run dev
-```
-
-The server will start on `http://localhost:3000`
-
-#### Terminal 2 - Start the Client
-
-```bash
-cd client
-npm run dev
-```
-
-The client will start on `http://localhost:5173` (or another port if 5173 is occupied)
-
-### Production Build
-
-#### Build the Client
-
-```bash
-cd client
-npm run build
-```
-
-The built files will be in the `client/dist/` directory.
-
-#### Start the Server (Production)
-
-```bash
-cd server
-npm start
-```
-
-## Available Scripts
-
-### Server
-
-- `npm run dev` - Start the development server
-- `npm start` - Start the production server
-- `npm run build` - Install dependencies
-
-### Client
-
-- `npm run dev` - Start the development server with hot reload
-- `npm run build` - Build for production
-- `npm run preview` - Preview the production build
-- `npm run lint` - Run ESLint
-
-## API Endpoints
-
-- `GET /` - Health check
-- `GET /api/health` - Server status
-- `GET /list` - Get all games
-- `GET /list?search=<query>` - Search games by query
-
-## Technologies Used
-
-### Frontend
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Query (TanStack Query)
-- Lucide React (Icons)
-
-### Backend
-- Express.js
-- SQLite (better-sqlite3)
-- CORS
-- dotenv
-
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/list` | All games |
+| GET | `/list?search=<query>` | Games matching the query |
+| GET | `/api/health` | Server status |
